@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>开始推理吧4 - 推开未知的大门</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "STSong", "SimSun", "宋体", "Songti SC", serif;
+  background: #0d0d0d;
+  background-image:
+    linear-gradient(rgba(0,255,65,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,65,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  color: #f0f0f0;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background: linear-gradient(180deg, rgba(13,13,13,0.6) 0%, rgba(13,13,13,0.3) 30%, rgba(13,13,13,0.85) 70%, #0d0d0d 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0d0d0d; }
+::-webkit-scrollbar-thumb { background: #00ff41; border-radius: 3px; }
+
+.hero {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+.hero-media {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  overflow: hidden;
+}
+.hero-video {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(13,13,13,0.2) 0%, rgba(13,13,13,0.5) 40%, rgba(13,13,13,0.85) 70%, #0d0d0d 100%);
+  z-index: 1;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,255,65,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,65,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,255,65,0.06) 0%, transparent 60%);
+  animation: heroPulse 8s ease-in-out infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+@keyframes heroPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+.hero-content {
+  max-width: 800px;
+  padding: 60px 20px 24px;
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-badge {
+  display: inline-block;
+  padding: 6px 20px;
+  border: 1px solid rgba(0,255,65,0.3);
+  border-radius: 20px;
+  font-size: 13px; color: #00ff41; letter-spacing: 4px;
+  margin-bottom: 24px;
+  background: rgba(0,255,65,0.08);
+  box-shadow: 0 0 20px rgba(0,255,65,0.1);
+}
+.hero h1 {
+  font-size: clamp(48px, 10vw, 96px);
+  font-weight: 900;
+  background: linear-gradient(135deg, #00ff41 0%, #00cc33 40%, #00ff41 70%, #7fff00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 60px rgba(0,255,65,0.3), 0 0 120px rgba(255,0,128,0.15);
+}
+.hero-sub {
+  font-size: clamp(16px, 2.5vw, 24px);
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 40px;
+  letter-spacing: 2px;
+  font-weight: 300;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 16px 40px;
+  font-family: inherit;
+  position: relative;
+  background: linear-gradient(135deg, #00ff41, #00cc33);
+  color: #0d0d0d;
+  border: none; border-radius: 50px;
+  font-size: 17px; font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 30px rgba(0,255,65,0.3);
+}
+.hero-btn::after {
+  content: '';
+  position: absolute; inset: -4px;
+  border-radius: 54px;
+  border: 2px solid rgba(0,255,65,0.4);
+  animation: btnPulse 2s ease-in-out infinite;
+}
+@keyframes btnPulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.06); opacity: 0; }
+}
+.hero-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.cursor-glide {
+  position: absolute;
+  width: 28px; height: 40px;
+  top: 50%; left: 50%;
+  margin-left: 120px;
+  margin-top: -20px;
+}
+.cursor-glide svg {
+  width: 28px; height: 40px;
+  filter: drop-shadow(0 0 8px rgba(0,255,65,0.6));
+  animation: cursorOrbit 3s ease-in-out infinite;
+}
+@keyframes cursorOrbit {
+  0% { transform: translate(0, -30px) rotate(-10deg); }
+  25% { transform: translate(50px, 0) rotate(5deg); }
+  50% { transform: translate(0, 30px) rotate(10deg); }
+  75% { transform: translate(-50px, 0) rotate(-5deg); }
+  100% { transform: translate(0, -30px) rotate(-10deg); }
+}
+.cursor-trail {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 8px; height: 8px;
+  background: rgba(0,255,65,0.3);
+  border-radius: 50%;
+  filter: blur(3px);
+  margin-left: -4px; margin-top: -4px;
+  animation: trailOrbit 3s ease-in-out infinite;
+}
+.cursor-trail:nth-child(2) { animation-delay: -0.6s; width: 6px; height: 6px; opacity: 0.5; margin-left: -3px; margin-top: -3px; }
+.cursor-trail:nth-child(3) { animation-delay: -1.2s; width: 4px; height: 4px; opacity: 0.3; margin-left: -2px; margin-top: -2px; }
+@keyframes trailOrbit {
+  0% { transform: translate(0, -20px); opacity: 0.6; }
+  25% { transform: translate(35px, 0); opacity: 0.4; }
+  50% { transform: translate(0, 20px); opacity: 0.6; }
+  75% { transform: translate(-35px, 0); opacity: 0.4; }
+  100% { transform: translate(0, -20px); opacity: 0.6; }
+}
+.hero-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 50px rgba(0,255,65,0.5);
+}
+.hero-btn:active { transform: translateY(0) scale(0.98); }
+.hero-scroll {
+  position: absolute; bottom: 30px; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.3); font-size: 12px; letter-spacing: 2px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.section {
+  padding: 48px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-title {
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+.section-sub {
+  color: rgba(255,255,255,0.5);
+  font-size: 15px;
+  margin-bottom: 48px;
+}
+.typewriter span::after {
+  content: '|';
+  color: #00ff41;
+  animation: cursorBlink 0.8s step-end infinite;
+  margin-left: 2px;
+}
+.typewriter.done span::after {
+  display: none;
+}
+.typewriter.done {
+  animation: glitch 4s ease-in-out infinite;
+  position: relative;
+}
+.typewriter.done::before,
+.typewriter.done::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+.typewriter.done::before {
+  color: #ff0080;
+  z-index: -1;
+  animation: glitch-offset 3s infinite linear alternate-reverse;
+}
+.typewriter.done::after {
+  color: #00f0ff;
+  z-index: -2;
+  animation: glitch-offset 2s infinite linear alternate;
+}
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-2px, 1px); }
+  94% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 2px); }
+  98% { transform: translate(1px, -2px); }
+}
+@keyframes glitch-offset {
+  0% { transform: translate(0); clip-path: inset(40% 0 30% 0); }
+  5% { transform: translate(-3px, 2px); clip-path: inset(10% 0 70% 0); }
+  10% { transform: translate(3px, -1px); clip-path: inset(60% 0 20% 0); }
+  15% { transform: translate(-2px, 3px); clip-path: inset(30% 0 50% 0); }
+  20% { transform: translate(2px, -2px); clip-path: inset(70% 0 10% 0); }
+  25% { transform: translate(-1px, 1px); clip-path: inset(20% 0 60% 0); }
+  30% { transform: translate(1px, -3px); clip-path: inset(50% 0 30% 0); }
+  35%, 100% { transform: translate(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.carousel-section {
+  position: relative;
+}
+.carousel-section .matrix-canvas,
+#players .matrix-canvas,
+.ranking-section .matrix-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  opacity: 0.3;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 20%, black 80%, transparent 100%);
+}
+.carousel-section > *:not(.matrix-canvas),
+#players > *:not(.matrix-canvas),
+.ranking-section > *:not(.matrix-canvas) {
+  position: relative; z-index: 1;
+}
+.section-divider {
+  width: 60px; height: 3px;
+  background: #00ff41;
+  margin: 0 auto 48px;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(0,255,65,0.4);
+}
+.carousel-container {
+  position: relative;
+  max-width: 560px;
+  width: 94%;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  backdrop-filter: blur(2px);
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.carousel-slide {
+  flex: 0 0 70%;
+  padding: 0 5px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  opacity: 0.75;
+  transform: scale(0.85);
+}
+.carousel-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+.carousel-slide img {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+}
+.carousel-dots {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 2;
+}
+.carousel-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+.carousel-dot.active { background: #00ff41; box-shadow: 0 0 15px rgba(0,255,65,0.6), 0 0 30px rgba(0,255,65,0.2); width: 28px; border-radius: 5px; }
+.carousel-dot:hover { background: rgba(0,255,65,0.6); box-shadow: 0 0 10px rgba(0,255,65,0.3); }
+
+.players-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.player-card {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 0 0 24px;
+  text-align: center;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.player-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00ff41, #7fff00, transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.player-card:hover::before { opacity: 1; }
+.player-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(0,255,65,0.3);
+  box-shadow: 0 12px 40px rgba(0,255,65,0.1);
+}
+.player-avatar {
+  width: 500px;
+  max-width: 100%;
+  aspect-ratio: 3860/2342;
+  margin: 0 0 16px;
+  background: #111;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 700;
+  color: #00ff41;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+.player-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.player-name {
+  font-size: 20px; font-weight: 700;
+  margin-bottom: 6px;
+  padding: 0 16px;
+}
+.player-role {
+  font-size: 14px;
+  color: #00ff41;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  padding: 0 16px;
+}
+.player-tag {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 12px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 1px;
+}
+.tag-veteran { background: rgba(0,255,65,0.15); color: #00ff41; border: 1px solid rgba(0,255,65,0.3); }
+.tag-new { background: rgba(100,200,255,0.1); color: #64c8ff; border: 1px solid rgba(100,200,255,0.2); }
+.players-grid .player-card:nth-child(even) {
+  margin-top: 0;
+}
+
+.ranking-section {
+  position: relative;
+  margin-top: 96px;
+}
+#players {
+  position: relative;
+}
+
+.ranking-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.ranking-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 28px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  transition: all 0.3s;
+  min-width: 100px;
+}
+.ranking-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(0,255,65,0.2);
+}
+.ranking-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.ranking-card-votes {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+}
+.ranking-card .ranking-like-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,255,65,0.2);
+  background: rgba(0,255,65,0.08);
+  color: #00ff41;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.ranking-card .ranking-like-btn:hover {
+  background: rgba(0,255,65,0.2);
+  border-color: #00ff41;
+  transform: scale(1.15);
+}
+.ranking-card .ranking-like-btn:active { transform: scale(0.9); }
+.ranking-card .ranking-like-btn.liked {
+  background: #00ff41;
+  color: #0d0d0d;
+  border-color: #00ff41;
+  animation: likePop 0.4s ease;
+}
+.ranking-hint {
+  text-align: center;
+  color: rgba(255,255,255,0.35);
+  font-size: 14px;
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
+.ranking-hint span { color: #00ff41; }
+
+.rank-badge-wrap {
+  position: relative;
+  width: 800px; height: auto;
+  max-width: 90vw;
+  margin: 32px auto 48px;
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.rank-badge {
+  width: 100%; height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.footer-update {
+  font-size: 16px; font-weight: 600;
+  color: #00ff41;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+.footer-copy {
+  font-size: 13px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 1px;
+}
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 60px rgba(0,255,65,0.15), 0 0 120px rgba(0,255,65,0.05);
+  border: 1px solid rgba(0,255,65,0.2);
+  animation: scaleIn 0.3s ease;
+}
+.modal-content video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+.modal-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+  z-index: 10;
+}
+.modal-close:hover { background: rgba(0,255,65,0.3); color: #00ff41; }
+
+.bio-modal {
+  position: relative;
+  width: 90%;
+  max-width: 480px;
+  background: rgba(13,13,13,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,255,65,0.15);
+  border-radius: 16px;
+  padding: 36px 32px 32px;
+  animation: scaleIn 0.3s ease;
+  box-shadow: 0 0 40px rgba(0,255,65,0.08);
+}
+.bio-header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(0,255,65,0.1);
+}
+.bio-name {
+  font-size: 24px; font-weight: 700;
+  color: #00ff41;
+  margin: 0 0 8px;
+}
+.bio-role {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  display: block;
+  margin-bottom: 8px;
+}
+.bio-tag {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 12px;
+  font-size: 12px; font-weight: 600;
+}
+.bio-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.75);
+  margin: 0;
+  text-align: justify;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+@media (max-width: 768px) {
+  .section { padding: 40px 16px; }
+  .players-grid { gap: 24px; }
+  .player-card { padding: 0 0 20px; }
+  .ranking-item { padding: 12px 16px; gap: 12px; }
+  .hero-media { height: 60vh; }
+  .hero-content { padding: 32px 16px 24px; }
+  .ranking-avatar { width: 36px; height: 36px; font-size: 14px; }
+}
+@media (max-width: 480px) {
+  .players-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 40px; }
+  .hero-btn { padding: 14px 28px; font-size: 15px; }
+}
+
+
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <video class="hero-video" id="bgVideo" muted playsinline preload="auto">
+      <source src="素材图、视频/素材.mov" type="video/quicktime">
+      <source src="素材图、视频/素材.MP4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">腾讯视频 · 独播</div>
+    <h1>开始推理吧4</h1>
+    <p class="hero-sub">推开未知的大门，你我皆是推门人！</p>
+    <div class="hero-actions">
+      <button class="hero-btn" id="playTrailer">点击进入推门世界</button>
+      <div class="cursor-glide">
+        <svg viewBox="0 0 28 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 2L4 35L11 27L18 37L22 34L15 24L24 20L4 2Z" fill="rgba(0,255,65,0.9)" stroke="#00ff41" stroke-width="1.5"/>
+        </svg>
+        <div class="cursor-trail"></div>
+        <div class="cursor-trail"></div>
+        <div class="cursor-trail"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section carousel-section" id="carousel">
+  <canvas class="matrix-canvas" id="matrixCanvas"></canvas>
+  <div style="text-align:center">
+    <div class="section-divider"></div>
+    <h2 class="section-title typewriter" data-text="进入推门世界的N种身份"><span></span></h2>
+    <p class="section-sub typewriter" data-text="每一帧都是推理的印记"><span></span></p>
+  </div>
+  <div class="carousel-container">
+    <div class="carousel-track" id="carouselTrack"></div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</section>
+
+<section class="section" id="players">
+  <canvas class="matrix-canvas" id="matrixCanvas3"></canvas>
+  <div style="text-align:center">
+    <div class="section-divider"></div>
+    <h2 class="section-title typewriter" data-text="推门玩家加载中..."><span></span></h2>
+    <p class="section-sub typewriter" data-text="五位玩家，五重视角，谁将揭开最终真相"><span></span></p>
+  </div>
+  <div class="players-grid" id="playersGrid"></div>
+</section>
+
+<section class="section ranking-section" id="ranking">
+  <canvas class="matrix-canvas" id="matrixCanvas2"></canvas>
+  <div style="text-align:center">
+    <div class="section-divider"></div>
+    <h2 class="section-title typewriter" data-text="好感度打投站"><span></span></h2>
+    <p class="section-sub typewriter" data-text="快来为你的pick打call吧！"><span></span></p>
+    <div class="rank-badge-wrap">
+      <img src="1.jpg" alt="1" class="rank-badge">
+    </div>
+  </div>
+  <div class="ranking-grid" id="rankingGrid"></div>
+</section>
+
+<footer class="footer">
+  <p class="footer-update">腾讯视频 · 每周三/周四 12:00 更新</p>
+  <p class="footer-copy">© 开始推理吧4 · 本页面仅供学习交流使用</p>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose">✕</button>
+    <video id="trailerVideo" controls playsinline preload="metadata">
+      <source src="素材图、视频/预告片.MP4" type="video/mp4">
+      您的浏览器不支持视频播放
+    </video>
+  </div>
+</div>
+
+<div class="modal-overlay" id="bioOverlay">
+  <div class="bio-modal">
+    <button class="modal-close" id="bioClose">✕</button>
+    <div class="bio-header">
+      <h3 class="bio-name" id="bioName"></h3>
+      <span class="bio-role" id="bioRole"></span>
+      <span class="bio-tag" id="bioTag"></span>
+    </div>
+    <p class="bio-text" id="bioText"></p>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ===== CONFIG =====
+  const CAROUSEL_INTERVAL = 4000;
+
+  const IMAGES = [
+    'IMG_5716.jpg','IMG_5717.jpg','IMG_5718.jpg',
+    'IMG_5719.jpg','IMG_5720.jpg','IMG_5721.jpg',
+    'IMG_5722.jpg','IMG_5723.jpg','IMG_5724.jpg',
+    'IMG_5725.jpg','IMG_5726.jpg','IMG_5727.jpg',
+    'IMG_5728.jpg','IMG_5729.jpg','IMG_5730.jpg'
+  ].map(function(f) {
+    return '素材图、视频/轮播图/' + f;
+  });
+
+  const PLAYERS = [
+    {
+      id: 'liuyn', name: '刘宇宁', role: '真相追踪者', tag: '元老', tagType: 'veteran', img: '素材图、视频/嘉宾/刘宇宁.jpg',
+      bio: '从第一季到第四季的全勤元老，被公认为团队的「主心骨」和控场担当。逻辑分析能力与综艺感兼具，总能在混乱的线索中找到突破口。自称「开推最好的哥」，在推理之余也不忘照顾每位队友的状态，是团队不可或缺的核心人物。'
+    },
+    {
+      id: 'jinj', name: '金靖', role: '破局关键', tag: '元老', tagType: 'veteran', img: '素材图、视频/嘉宾/金靖.jpg',
+      bio: '本季唯一常驻女嘉宾，也是四季元老。以「沉浸式演技」和即兴喜剧天赋闻名，总能在紧张的推理氛围中制造意想不到的笑点。与丁程鑫的「大声密谋」名场面出圈，被观众称为「老公姐」，是团队中最不可控也最精彩的变量。'
+    },
+    {
+      id: 'zhanglh', name: '张凌赫', role: '迷雾破解者', tag: '元老', tagType: 'veteran', img: '素材图、视频/嘉宾/张凌赫.jpg',
+      bio: '从第二季加入的沉稳型推理担当，以理性分析和数字敏感度见长。被队友称为「数字解密担当」，擅长从复杂的数字和密码中找到关键线索。自称「最真诚的盟友」，但在游戏中偶尔展露的反转属性让队友又爱又恨。'
+    },
+    {
+      id: 'zhouky', name: '周柯宇', role: '逻辑分析者', tag: '元老', tagType: 'veteran', img: '素材图、视频/嘉宾/周柯宇.jpg',
+      bio: '四季元老中的年轻力量，被观众称为「情绪稳定的小老幺」。以冷静的逻辑分析和稳定的临场发挥著称，在团队陷入混乱时总能保持清醒。从第一季的青涩到第四季的成熟，见证了节目的成长，也完成了自己的蜕变。'
+    },
+    {
+      id: 'dingcx', name: '丁程鑫', role: '线索搜集者', tag: '新晋', tagType: 'new', img: '素材图、视频/嘉宾/丁程鑫.jpg',
+      bio: '本季新晋常驻，为推门团注入新鲜血液。被老成员评价为「清醒型推理者」，逻辑力在团队中「中游偏上」。综艺经验丰富，在《你好星期六》等节目中磨练出的临场反应能力让他在推理游戏中游刃有余。元老们为他立下的目标是「至少找到一次关键线索」。'
+    }
+  ];
+  var RANK_ORDER = ['dingcx', 'liuyn', 'jinj', 'zhanglh', 'zhouky'];
+
+  // ===== CAROUSEL =====
+  let currentSlide = 0;
+  let autoTimer = null;
+  const track = document.getElementById('carouselTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+
+  function buildCarousel() {
+    track.innerHTML = '';
+    dotsContainer.innerHTML = '';
+    IMAGES.forEach(function(src, i) {
+      var slide = document.createElement('div');
+      slide.className = 'carousel-slide';
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = '开始推理吧4 推门身份 ' + (i + 1);
+      img.loading = 'lazy';
+      img.addEventListener('error', function() {
+        var abs = window.location.href.replace('index.html', '') + src;
+        this.src = abs;
+      });
+      slide.appendChild(img);
+      track.appendChild(slide);
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot';
+      dot.setAttribute('aria-label', '切换至第 ' + (i + 1) + ' 张');
+      dot.dataset.index = i;
+      dot.addEventListener('click', function() { goTo(Number(this.dataset.index)); });
+      dotsContainer.appendChild(dot);
+    });
+    updateCarousel(0);
+  }
+
+  function updateCarousel(index) {
+    currentSlide = index;
+    var slide = track.querySelector('.carousel-slide');
+    if (!slide) return;
+    var viewW = track.parentElement.offsetWidth;
+    var slideW = slide.offsetWidth;
+    var offset = (viewW - slideW) / 2;
+    track.style.transform = 'translateX(' + offset + 'px) translateX(-' + (index * slideW) + 'px)';
+    var slides = track.querySelectorAll('.carousel-slide');
+    slides.forEach(function(s, i) { s.classList.toggle('active', i === index); });
+    var dots = dotsContainer.querySelectorAll('.carousel-dot');
+    dots.forEach(function(d, i) { d.classList.toggle('active', i === index); });
+  }
+
+  function goTo(index) {
+    resetAuto();
+    updateCarousel(index);
+  }
+
+  function nextSlide() {
+    const next = (currentSlide + 1) % IMAGES.length;
+    updateCarousel(next);
+  }
+
+  function prevSlide() {
+    const prev = (currentSlide - 1 + IMAGES.length) % IMAGES.length;
+    updateCarousel(prev);
+  }
+
+  function startAuto() {
+    stopAuto();
+    autoTimer = setInterval(nextSlide, CAROUSEL_INTERVAL);
+  }
+
+  function stopAuto() {
+    if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  }
+
+  function resetAuto() { startAuto(); }
+
+  window.addEventListener('resize', function() { updateCarousel(currentSlide); });
+
+  // ===== PLAYERS =====
+  function buildPlayers() {
+    const grid = document.getElementById('playersGrid');
+    grid.innerHTML = '';
+    PLAYERS.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'player-card';
+      card.style.cursor = 'pointer';
+      card.innerHTML =
+        '<div class="player-avatar"><img src="' + p.img + '" alt="' + p.name + '" loading="lazy"></div>' +
+        '<div class="player-name">' + p.name + '</div>' +
+        '<div class="player-role">' + p.role + '</div>' +
+        '<div class="player-tag tag-' + p.tagType + '">' + p.tag + '推门人</div>';
+      card.addEventListener('click', function() { openBio(p); });
+      grid.appendChild(card);
+    });
+  }
+
+  // ===== PLAYER BIO =====
+  function openBio(p) {
+    var overlay = document.getElementById('bioOverlay');
+    var nameEl = document.getElementById('bioName');
+    var roleEl = document.getElementById('bioRole');
+    var tagEl = document.getElementById('bioTag');
+    var textEl = document.getElementById('bioText');
+    if (!overlay) return;
+    nameEl.textContent = p.name;
+    roleEl.textContent = p.role;
+    tagEl.textContent = p.tag + '推门人';
+    tagEl.className = 'bio-tag tag-' + p.tagType;
+    textEl.textContent = p.bio;
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBio() {
+    var overlay = document.getElementById('bioOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('bioClose').addEventListener('click', closeBio);
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.id === 'bioOverlay') closeBio();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeBio();
+  });
+
+  // ===== RANKING =====
+  var likedState = {};
+
+  function getRankData(callback) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', '/api/votes', true);
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        var data = JSON.parse(xhr.responseText);
+        callback(PLAYERS.map(function(p) { return { id: p.id, likes: data[p.id] || 0 }; }));
+      } else {
+        callback(PLAYERS.map(function(p) { return { id: p.id, likes: 0 }; }));
+      }
+    };
+    xhr.onerror = function() {
+      callback(PLAYERS.map(function(p) { return { id: p.id, likes: 0 }; }));
+    };
+    xhr.send();
+  }
+
+  function buildRanking() {
+    getRankData(function(rankData) {
+      var grid = document.getElementById('rankingGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      RANK_ORDER.forEach(function(id) {
+        var p = null;
+        for (var i = 0; i < PLAYERS.length; i++) {
+          if (PLAYERS[i].id === id) { p = PLAYERS[i]; break; }
+        }
+        if (!p) return;
+        var entry = rankData.find(function(r) { return r.id === p.id; }) || {};
+        var likes = entry.likes || 0;
+        var card = document.createElement('div');
+        card.className = 'ranking-card';
+
+        var nameDiv = document.createElement('div');
+        nameDiv.className = 'ranking-card-name';
+        nameDiv.textContent = p.name;
+
+        var votesDiv = document.createElement('div');
+        votesDiv.className = 'ranking-card-votes';
+        votesDiv.textContent = likes + ' 好感度';
+
+        var likeBtn = document.createElement('button');
+        likeBtn.className = 'ranking-like-btn';
+        likeBtn.textContent = '👍';
+        if (likedState[p.id]) likeBtn.classList.add('liked');
+
+        likeBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          handleLike(p.id, this, votesDiv);
+        });
+
+        card.appendChild(nameDiv);
+        card.appendChild(votesDiv);
+        card.appendChild(likeBtn);
+        grid.appendChild(card);
+      });
+    });
+  }
+
+  function handleLike(playerId, btn, votesDiv) {
+    var isLiked = likedState[playerId];
+    var action = isLiked ? 'unlike' : 'like';
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/vote', true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.onload = function() {
+      if (xhr.status === 200) {
+        var res = JSON.parse(xhr.responseText);
+        if (res.success) {
+          likedState[playerId] = !isLiked;
+          if (likedState[playerId]) {
+            btn.classList.add('liked');
+          } else {
+            btn.classList.remove('liked');
+          }
+          votesDiv.textContent = res.votes + ' 好感度';
+        }
+      }
+    };
+    xhr.send(JSON.stringify({ playerId: playerId, action: action }));
+  }
+
+  // ===== MODAL =====
+  const modal = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  const video = document.getElementById('trailerVideo');
+  const playBtn = document.getElementById('playTrailer');
+
+  function openModal() {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    video.play().catch(function(){});
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    video.pause();
+    video.currentTime = 0;
+  }
+
+  playBtn.addEventListener('click', openModal);
+
+  document.querySelector('.hero-actions').addEventListener('click', openModal);
+
+  modalClose.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  });
+
+  // ===== BACKGROUND VIDEO =====
+  function initBgVideo() {
+    var video = document.getElementById('bgVideo');
+    var sources = ['素材图、视频/素材.mov', '素材图、视频/素材.MP4'];
+    var loaded = false;
+    function trySource(idx) {
+      if (idx >= sources.length) return;
+      var src = sources[idx];
+      video.src = src;
+      video.load();
+      video.play().then(function() { loaded = true; }).catch(function() { if (!loaded) trySource(idx + 1); });
+    }
+    trySource(0);
+  }
+
+  // ===== MATRIX RAIN =====
+  function initMatrixRain() {
+    var canvases = document.querySelectorAll('.matrix-canvas');
+    canvases.forEach(function(canvas) {
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      var chars = '0123456789';
+      var fontSize = 14;
+      var drops = [];
+      var w, h, cols;
+
+      function resize() {
+        var rect = canvas.parentElement.getBoundingClientRect();
+        w = canvas.width = rect.width;
+        h = canvas.height = rect.height;
+        cols = Math.floor(w / fontSize);
+        while (drops.length < cols) drops.push(Math.random() * -h / fontSize);
+        if (drops.length > cols) drops.length = cols;
+      }
+
+      function draw() {
+        ctx.fillStyle = 'rgba(13,13,13,0.05)';
+        ctx.fillRect(0, 0, w, h);
+        ctx.font = fontSize + 'px monospace';
+        for (var i = 0; i < cols; i++) {
+          var char = chars[Math.floor(Math.random() * chars.length)];
+          var x = i * fontSize;
+          var y = drops[i] * fontSize;
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(0,255,65,0.85)' : 'rgba(0,255,65,0.5)';
+          ctx.fillText(char, x, y);
+          if (y > h && Math.random() > 0.98) drops[i] = 0;
+          drops[i]++;
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      setInterval(draw, 50);
+    });
+  }
+
+  // ===== TYPEWRITER =====
+  function initTypewriter() {
+    var els = document.querySelectorAll('.typewriter');
+    els.forEach(function(el, idx) {
+      var text = el.getAttribute('data-text');
+      var span = el.querySelector('span');
+      if (!text || !span) return;
+      var speed = 220;
+      var parent = el.closest('section') || el.parentElement;
+      var siblings = parent.querySelectorAll('.typewriter');
+      var localIdx = Array.prototype.indexOf.call(siblings, el);
+      var delay = localIdx === 0 ? 0 : 800;
+      var i = 0;
+
+      var observer = new IntersectionObserver(function(entries) {
+        if (entries[0].isIntersecting) {
+          observer.disconnect();
+          span.textContent = '';
+          el.classList.remove('done');
+          function type() {
+            if (i < text.length) {
+              span.textContent += text.charAt(i);
+              i++;
+              setTimeout(type, speed);
+            } else {
+              el.classList.add('done');
+            }
+          }
+          setTimeout(type, delay);
+        }
+      }, { threshold: 0.2 });
+      observer.observe(el);
+    });
+  }
+
+  // ===== INIT =====
+  buildCarousel();
+  buildPlayers();
+  buildRanking();
+  startAuto();
+  initBgVideo();
+  initMatrixRain();
+  initTypewriter();
+})();
+</script>
+</body>
+</html>
