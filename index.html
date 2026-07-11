@@ -618,9 +618,9 @@ body::before {
 
 <section class="hero" id="hero">
   <div class="hero-media">
-    <video class="hero-video" id="bgVideo" muted playsinline preload="auto">
+    <video class="hero-video" id="bgVideo" muted playsinline preload="auto" poster="素材图、视频/开推4 背景图.jpg">
       <source src="素材图、视频/素材.mov" type="video/quicktime">
-      <source src="素材图、视频/素材.MP4" type="video/mp4">
+      <source src="素材图、视频/素材.mov" type="video/mp4">
     </video>
     <div class="hero-overlay"></div>
     <div class="hero-grid"></div>
@@ -988,7 +988,7 @@ body::before {
   // ===== BACKGROUND VIDEO =====
   function initBgVideo() {
     var video = document.getElementById('bgVideo');
-    var sources = ['素材图、视频/素材.mov', '素材图、视频/素材.MP4'];
+    var sources = ['素材图、视频/素材.mov', '素材图、视频/素材.mov'];
     var loaded = false;
     function trySource(idx) {
       if (idx >= sources.length) return;
